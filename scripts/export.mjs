@@ -117,3 +117,19 @@ else {
   catch { await capture(); }
 }
 await verify();
+
+// Exclude the former host's injected footer script from the standalone pages.
+const inventory = JSON.parse(await readFile('snapshot.json','utf8'));
+for (const route of routes) {
+  const file = route.slice(1) + 'index.html';
+  const html = await readFile(join(output, file), 'utf8');
+  const standalone = html.replace(/<script>[\s\S]*?<\/script>/g, block =>
+    block.includes('/cdn-cgi/challenge-platform/') ? '' : block);
+  if (standalone.includes('/cdn-cgi/')) throw Error('Unexpected hosting markup in ' + file);
+  if (standalone !== html) {
+    await save(file, standalone);
+    inventory.files[file] = hash(standalone);
+  }
+}
+await writeFile('snapshot.json', JSON.stringify(inventory, null, 2) + '\n');
+await verify();

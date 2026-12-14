@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/export.mjs",
+  "outputDirectory": "dist",
+  "trailingSlash": true
+}
