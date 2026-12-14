@@ -30,9 +30,27 @@ jobs:
             if (url.origin !== origin) throw Error('Unexpected domain');
             const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
             const bytes = Buffer.from(await res.arrayBuffer());
-            const match = createHash('sha256').update(bytes).digest('hex') === expected;
+            let match = createHash('sha256').update(bytes).digest('hex') === expected;
+            // Some Vercel deployments append their opt-in toolbar to the runtime.
+            // Validate the complete asset and only accept this exact extra script.
+            if (!match && file.startsWith('_next/static/chunks/turbopack-')) {
+              const runtime = await readFile('dist/' + file);
+              const suffix = bytes.subarray(runtime.length).toString().replace(/dpl_[A-Za-z0-9]+/, 'DEPLOYMENT_ID');
+              match = runtime.equals(bytes.subarray(0, runtime.length))
+                && createHash('sha256').update(runtime).digest('hex') === expected
+                && suffix === "\n;(function(){try{if(typeof document===\"undefined\"||!/(?:^|;\\s)__vercel_toolbar=1(?:;|$)/.test(document.cookie))return;}catch(e){return;}var s=document.createElement('script');s.src='https://vercel.live/_next-live/feedback/feedback.js';s.setAttribute(\"data-explicit-opt-in\",\"true\");s.setAttribute(\"data-cookie-opt-in\",\"true\");s.setAttribute(\"data-deployment-id\",\"DEPLOYMENT_ID\");((document.head||document.documentElement).appendChild(s))})();";
+              if (match) console.log('Verified the Vercel toolbar separately.');
+            }
             console.log(res.status, path, match ? 'verified' : 'different');
             if (!res.ok || !match) failed.push(path);
+          }
+          for (const slug of ['repoatlas','agronova','syncup']) {
+            const path = '/projects/' + slug;
+            const response = await fetch(origin + path, { redirect: 'manual' });
+            if (![301, 308].includes(response.status) ||
+                new URL(response.headers.get('location'), origin + path).href !== origin + path + '/') {
+              failed.push(path);
+            }
           }
           if (failed.length) throw Error('Check these paths: ' + failed.join(', '));
           console.log('Verified', Object.keys(files).length, 'public files.');
