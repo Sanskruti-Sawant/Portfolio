@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1122 1402" preserveAspectRatio="none">
+  <!-- Fade out the stem before the rule. Keep the two curled tips opaque. -->
+  <linearGradient id="stem" gradientUnits="userSpaceOnUse" x1="0" y1="920" x2="0" y2="1045">
+    <stop stop-color="white"/>
+    <stop offset="1" stop-color="white" stop-opacity="0"/>
+  </linearGradient>
+  <rect width="1122" height="1045" fill="url(#stem)"/>
+  <path fill="white" d="M270 890 C212 982 213 1106 283 1125
+    C286 1152 324 1137 313 1115 Q309 1108 302 1110
+    C306 1077 354 986 504 945 L490 894 Z"/>
+  <path fill="white" d="M605 905 L603 944
+    C661 974 711 1007 747 1050
+    C772 1081 788 1110 786 1139
+    C758 1126 751 1163 774 1166 Q784 1167 792 1158
+    C895 1130 906 983 852 914 L788 881 Z"/>
+</svg>
