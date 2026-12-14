@@ -1,10 +1,10 @@
 {
   "version": 15,
   "files": {
-    "index.html": "fdb9bc84a09decc69ca9d246e8b39b1296171a9a262760c7b321ba937e425f4c",
-    "projects/repoatlas/index.html": "f6fbd73916c51491dfd14c1565ad493519e86880fb9f75d3e3f31ff01835ab92",
-    "projects/agronova/index.html": "235abe97303626be2f6e18dd240cae74dfb422efd64ee870e8c5c9f6a4b5eb23",
-    "projects/syncup/index.html": "7e76b12a8fd8f6f068498f6b515736f48ebb5aa5256d04a4ca96b73949329661",
+    "index.html": "85d83ce307df705c49c08a9d908ae348f426602689183ccbef3cefe6327e6c2c",
+    "projects/repoatlas/index.html": "590afb4cbe0e664935a37828f94d4b6f5acf1a0bbc03d367fb1c448d1de9257b",
+    "projects/agronova/index.html": "c0be3d4adbb6743974b499447dceb8d136fe1645356545b78b6b7cb45cd49578",
+    "projects/syncup/index.html": "3bfe134a8a1472c0fe7668e7901f8f4dcf1387e6d122b69821889f24bfc3ea3e",
     "lily-butterfly.webp": "75486ce5868aa370d8789a436141c566911ead22e997f3007b5cfe24e912aa68",
     "lily-petals.svg": "af19a068d28f11a13be3182e3115fc247654ea9ae43a6f543fe8bc55edaa3d83",
     "lilies.webp": "50a71825a7960347e89f72f8b0adb0b34ae8949b5a391cc74e4aeee9e8fc131e",
@@ -16,19 +16,19 @@
     "syncup.webp": "21ed8a8bfcef6f271008ffc7680b9f30f3695fbc6dec6d9c9375c62e9392c838",
     "Sanskruti-Sawant-Resume.pdf": "61895b6ba64cd116bc19eb37c6904a45124cf449a866a6193cad2c4f3fb93ab6",
     "icon.svg": "839ba933c03ea0bccef6252148e360aba631e2408b25825d4cb62e0f60d47749",
-    "_next/static/chunks/1o7kq_97rnn02.css": "4ef4f3f4f1b21e59084347ef28d5079da2939602532165d5146cd8a34b94fb04",
-    "_next/static/chunks/12olrfv4iudbf.css": "833cc30351b49dedf57393a4deeebf09be17da7387faabe209319c919be08c8d",
+    "_next/static/chunks/1o7kq_97rnn02.css": "a50048a10f45b89190207a5c28825de8bbeb93720e59af2bd995be307b9e44f6",
+    "_next/static/chunks/12olrfv4iudbf.css": "32ddbec1c0863ca4148f7985ee7769d3e4955b0aa0ae1b924f75ea0bcaf3a5aa",
     "_next/static/chunks/0b15do1gdw0j9.css": "4d28d3bb5346a4f6878ba2ea779a89dc7c096efe6ab9d552fb06f7d1541b97ff",
     "_next/static/chunks/0uyl-6artxdov.js": "d30f2e262e40e8a2fc439a5dbd94f50ca6b58eb91a3ef12069a9b36083eaa64f",
     "_next/static/chunks/0rv3z29efv-iz.js": "9e3bccbf1f87771f9f01becdb8ed6d8b5b876eaf83768ae15d150665a252b246",
     "_next/static/chunks/2x7jesw69k26x.js": "c446d5c056db45bc6ee0a7787731549b9798e6e50dbbfc7de4a7980c8b5d4121",
     "_next/static/chunks/turbopack-2lihmh2pdnr2x.js": "8425ce667e25694132262149b9a5bee7399eba67843103caf91300c383bf20d1",
     "_next/static/chunks/3kd0gwfm-w7nu.js": "6d7aece2301f5f7b11d25bb122317b3fe8b7542fc4754edcb69dc13e546d923a",
-    "_next/static/chunks/1p1dy255_r-7l.js": "11d54cd8e948ea5e81a8ade16f70313a05a068925d1380f0e021477f62cc7e8c",
+    "_next/static/chunks/1p1dy255_r-7l.js": "375b2026a04743cd55d0bf40335fa804501a9484ffb76504283b4ea71dcfc8a8",
     "_next/static/chunks/1lrusz38_v1-u.js": "28f8b5fadfc5c7ecb329a61c77630af1d8459cf06492e5b84cf58a3078c71bb9",
     "_next/static/chunks/0cz1d0mv5g_q7.js": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
     "_next/static/chunks/163pb0by9bz1x.css": "e81d2c7f9c2fd7ed62223f97bb4136541295f20d5b17fffae6103f9feefc41dc",
-    "_next/static/chunks/44j21ugo5vkzn.js": "7efd51ad892f8581fb0e1d2f820b3c7f0448e0c7ebed557166f11359fa7e4b60",
+    "_next/static/chunks/44j21ugo5vkzn.js": "7a23898adb949af6883a9dac07064a4d384eb4cb2d05c76709641f5c08dfac31",
     "_next/static/chunks/14848zmo504ns.js": "050684b2c80ee5cadcfb559ac11f8eb98fe41428f3203000569bea9475604b80",
     "_next/static/chunks/11e3wsg1d5zlv.js": "99c6baa3be6272449627449a9a4a9b58199159c42a7e9c2c2304c5b667333c81",
     "_next/static/media/dm-sans-latin-ext-wght-normal.0hiocdn10l05a.woff2": "a5d38fe99f930275684999b462c7123faa063d9e44e73b4b241723d884aa0f49",
@@ -51,6 +51,7 @@
     "_next/static/media/ibm-plex-mono-latin-400-normal.0n8yqtagfivqd.woff": "57650dc92f3665d38e6090ee3bd94d083add53a2e8f54eb7d7c89bad63b2c578",
     "_next/static/chunks/2i5u2s0pf2vfg.js": "cd3040c5002e05e718e32a2c3c0955aa340f12354b915329b6a243d9d9b18007",
     "_next/static/chunks/0xr5amrc41vwq.js": "0b146e6041edd47cc811c5948d1f522df0d18612ccf009322aa43193b57ff8f4",
-    "_next/static/chunks/19ae2cskf6qhj.js": "0d1384c7d7065c6c03c7ede2ca641ab8f9530f55dcdcb1d1c277ebb66806ab09"
+    "_next/static/chunks/19ae2cskf6qhj.js": "0d1384c7d7065c6c03c7ede2ca641ab8f9530f55dcdcb1d1c277ebb66806ab09",
+    "contact.js": "13d1ea56f963bf4238d737bdd54847bb147452bc89a848d43df2d9fdc7b40e3b"
   }
 }

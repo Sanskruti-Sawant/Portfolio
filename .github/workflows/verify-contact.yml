@@ -1,0 +1,22 @@
+name: Test skills, email dialog and live demo
+on:
+  push:
+    branches: [wine-skills-contact]
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/export.mjs
+      - run: npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.57.0
+      - name: Check desktop and phone layouts and copy behavior
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist >/dev/null 2>&1 &
+          node tests/contact.mjs
+      - name: Check the public RepoAtlas destination
+        run: curl -sSL --max-time 75 -o /dev/null -w '%{http_code}' https://repoatlas-sxnw.onrender.com/

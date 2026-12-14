@@ -1,6 +1,6 @@
 # Sanskruti Sawant · Developer Portfolio
 
-[Open the live portfolio](https://sanskruti-sawantportfolio.vercel.app/)
+[Open the live portfolio](https://sanskruti-sawant.vercel.app/)
 
 This repository preserves the published **version 15** as a self-contained static website. The homepage, project case studies, JavaScript, styles, images, fonts and résumé are in `dist/`. The editable Next.js project is separate.
 
@@ -21,4 +21,4 @@ Vercel reads `vercel.json` and publishes `dist/` after verifying its contents ag
 
 ## Version history
 
-The source revision of the original Sites publication was `cb42fc77851bd76804e21212b1b4f2ada6cc8b49`. The archive includes the beige Skills section and the red Fig. 02 lily. Keep the snapshot and its manifest together. When replacing this edition, export the editable project again and regenerate the checksums.
+The source revision of the original Sites publication was `cb42fc77851bd76804e21212b1b4f2ada6cc8b49`. The deployed edition includes portrait A4 case studies, wine-red Skills, a RepoAtlas live demo and an email dialog in `dist/contact.js`. Keep the snapshot and its manifest together. Re-exporting the original site will overwrite these updates unless they are first applied to the editable project.
