@@ -12,7 +12,7 @@ for(const slug of ['agronova','repoatlas','syncup']) {
   await page.goto(url);
   await page.waitForSelector('.spread');
   await page.evaluate(()=>document.fonts.ready);
-  for (const [width,height] of [[1440,900],[1280,720],[801,900],[768,1024],[390,844],[360,800],[320,640]]) {
+  for (const [width,height] of [[1440,900],[1280,720],[801,900],[768,1024],[390,844],[375,810],[360,800],[350,740],[320,640]]) {
     await page.setViewportSize({width,height});
     await page.locator('.chapters a').first().click();
     const ratios=[];

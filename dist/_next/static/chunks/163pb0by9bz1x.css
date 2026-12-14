@@ -31,6 +31,7 @@
   .spread .leaf-face > .poster { width: 89%; }
 }
 @media (max-width: 359px) {
+  .reader-wrap:has(.spread) { width: 94%; }
   .spread .copy { padding: 5cqw; gap: 2.8cqw; }
   .spread .copy h2 { margin-bottom: 0; font-size: 2rem; }
   .spread .copy p { font-size: .90625rem; line-height: 1.4; }
