@@ -43,6 +43,8 @@
       if (e.clientX < box.left || e.clientX > box.right ||
           e.clientY < box.top || e.clientY > box.bottom) sheet.close();
     };
+    // Keep the reader's Escape and page-turn shortcuts outside the modal.
+    sheet.addEventListener('keydown', event => event.stopPropagation());
     sheet.onclose = () => sheet.remove();
     document.body.append(sheet);
     sheet.showModal();

@@ -42,6 +42,7 @@ for(const [width,height] of [[1150,830],[390,844],[320,700]]){
       await sheet.locator('button.copy-address').click();
       await page.waitForSelector('.notice:not(:empty)');
       assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),email);
+      if(route!=='/') { await page.keyboard.press('ArrowRight'); assert.ok(await page.locator('#problem').isVisible()); }
       await page.keyboard.press('Escape');
       await page.waitForSelector('dialog',{state:'detached'});
       assert.equal(page.url(),url);
