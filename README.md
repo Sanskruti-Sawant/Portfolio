@@ -1,5 +1,7 @@
 # Sanskruti Sawant · Developer Portfolio
 
+[Open the live portfolio](https://sanskruti-sawantportfolio.vercel.app/)
+
 This repository preserves the published **version 15** as a self-contained static website. The homepage, project case studies, JavaScript, styles, images, fonts and résumé are in `dist/`. The editable Next.js project is separate.
 
 ## Run locally

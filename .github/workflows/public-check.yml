@@ -1,0 +1,39 @@
+name: Check public portfolio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/public-check.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  public-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check all public pages and assets without signing in
+        run: |
+          node --input-type=module <<'JS'
+          import { readFile } from 'node:fs/promises';
+          import { createHash } from 'node:crypto';
+          const origin = 'https://sanskruti-sawantportfolio.vercel.app';
+          const { files } = JSON.parse(await readFile('snapshot.json', 'utf8'));
+          const failed = [];
+          for (const [file, expected] of Object.entries(files)) {
+            const path = '/' + file.replace(/index\.html$/, '');
+            const url = new URL(path, origin);
+            if (url.origin !== origin) throw Error('Unexpected domain');
+            const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
+            const bytes = Buffer.from(await res.arrayBuffer());
+            const match = createHash('sha256').update(bytes).digest('hex') === expected;
+            console.log(res.status, path, match ? 'verified' : 'different');
+            if (!res.ok || !match) failed.push(path);
+          }
+          if (failed.length) throw Error('Check these paths: ' + failed.join(', '));
+          console.log('Verified', Object.keys(files).length, 'public files.');
+          JS
