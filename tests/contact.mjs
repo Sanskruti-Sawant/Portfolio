@@ -52,8 +52,13 @@ for(const [width,height] of [[1150,830],[390,844],[320,700]]){
       if(width===1150)await screenshot('.catalogue',1150);
       if(width===390)await screenshot('#repoatlas .resources',391);
     }
+    if(route!=='/') {
+      await page.waitForFunction(()=>Number(getComputedStyle(document.querySelector('.leaf')).opacity)===0);
+      if(route.includes('repoatlas') && width<500) await screenshot('.topline',width+5);
+    }
     const over=await page.evaluate(()=>[...document.querySelectorAll('.topline,.reader-wrap,.resources,.skills-copy,body')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.className));
     console.log('Tested',width,route,'overflow:',over);
+    if(over.length)console.log('Geometry', await page.evaluate(()=>[...document.querySelectorAll('.reader-wrap,.reader-wrap>*')].map(x=>[x.className,x.clientWidth,x.scrollWidth])));
     assert.deepEqual(over,[]);
   }
 }
