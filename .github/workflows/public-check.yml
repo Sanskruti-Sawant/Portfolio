@@ -21,8 +21,17 @@ jobs:
           node --input-type=module <<'JS'
           import { readFile } from 'node:fs/promises';
           import { createHash } from 'node:crypto';
-          const origin = 'https://sanskruti-sawantportfolio.vercel.app';
+          const origin = 'https://sanskruti-sawant.vercel.app';
           const { files } = JSON.parse(await readFile('snapshot.json', 'utf8'));
+          // A push starts the verification job and production deploy concurrently.
+          if (process.env.GITHUB_EVENT_NAME === 'push') {
+            for (let attempt = 0; attempt < 15; attempt++) {
+              const index = await fetch(origin, { signal: AbortSignal.timeout(10000) });
+              const sum = createHash('sha256').update(Buffer.from(await index.arrayBuffer())).digest('hex');
+              if (sum === files['index.html']) break;
+              await new Promise(resolve => setTimeout(resolve, 4000));
+            }
+          }
           const failed = [];
           for (const [file, expected] of Object.entries(files)) {
             const path = '/' + file.replace(/index\.html$/, '');
