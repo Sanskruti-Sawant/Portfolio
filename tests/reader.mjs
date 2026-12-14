@@ -22,15 +22,15 @@ for(const slug of ['agronova','repoatlas','syncup']) {
       const m=await page.evaluate(()=>{
         const box=s=>document.querySelector(s).getBoundingClientRect();
         const c=box('.spread .chapter:not([hidden]) .copy');
-        const t=box('.leaf');
+        const t=document.querySelector('.leaf');
         const over=[...document.querySelectorAll('.spread,.chapter:not([hidden]) .copy,.plate,.reader-wrap,.turns')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.className);
-        return {ratio:+(c.height/c.width).toFixed(3),w:c.width,h:c.height, over,turnH:t.height};
+        return {ratio:+(c.height/c.width).toFixed(3),w:c.width,h:c.height, over,turnH:t.offsetHeight,turnW:t.offsetWidth};
       });
       ratios.push(m.ratio);
-      if(m.over.length || m.ratio < 1.41 || Math.abs(m.h-m.turnH)>1 || (width>=390 && m.ratio>1.42)) {
+      if(m.over.length || m.ratio < 1.41 || Math.abs(m.h-m.turnH)>1 || Math.abs(m.w-m.turnW)>1 || (width>=320 && m.ratio>1.42)) {
         failures++; console.log('Check',slug,width,id,m);
       }
-      if(slug==='agronova' && [1440,390].includes(width) && id==='contribution') {
+      if(slug==='agronova' && width===320 && id==='how-it-works') {
         await page.waitForTimeout(880);
         const shot=await page.locator('.spread').screenshot({type:'jpeg', quality:55});
         const data=shot.toString('base64');

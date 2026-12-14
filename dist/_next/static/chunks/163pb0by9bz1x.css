@@ -30,3 +30,8 @@
   .spread .copy p { font-size: clamp(.9375rem, 4.2cqw, 1.125rem); }
   .spread .leaf-face > .poster { width: 89%; }
 }
+@media (max-width: 359px) {
+  .spread .copy { padding: 5cqw; gap: 2.8cqw; }
+  .spread .copy h2 { margin-bottom: 0; font-size: 2rem; }
+  .spread .copy p { font-size: .90625rem; line-height: 1.4; }
+}
